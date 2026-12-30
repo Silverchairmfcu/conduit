@@ -20,6 +20,7 @@ HELP = """Commands:
   /cost              token usage of this session
   /todos             show the task list
   /skills            list the loaded skills
+  /rag <query>       search the current folder's index (built on first use)
   /sessions          list saved sessions
   /clear             clear the conversation (keeps the session file)
   /exit              quit
@@ -138,6 +139,23 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if line == "/todos":
             ui.write("\n".join(f"- [{t.get('status')}] {t.get('content')}" for t in session.todos) or "(empty)")
+            continue
+        if line.startswith("/rag "):
+            from . import rag as rag_mod
+            query = line[5:].strip()
+            if not query:
+                ui.write("usage: /rag <query>")
+                continue
+            try:
+                hits = rag_mod.search(cwd, query, k=6)
+            except Exception as e:  # noqa: BLE001
+                ui.write(f"rag error: {e}")
+                continue
+            if not hits:
+                ui.write("(no matches)")
+            for n, h in enumerate(hits, 1):
+                snippet = " ".join(h["text"].split())[:200]
+                ui.write(f"{n}. {h['file']}:{h['line']}  ({h['score']})  {snippet}")
             continue
         if line == "/skills":
             if not agent.skills:
