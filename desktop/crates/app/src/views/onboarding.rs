@@ -38,6 +38,7 @@ use crate::l10n::ActiveL10n as _;
 use crate::stores::Stores;
 use crate::views::direct::DirectView;
 use crate::views::direct::pane::apple_detail;
+use crate::views::harness_setup::{HarnessEvent, HarnessView};
 use crate::views::hermes::HermesView;
 use crate::views::librechat_sign_in::{LibreChatSignInEvent, LibreChatSignInView};
 use crate::views::server_form::{ServerForm, ServerFormEvent};
@@ -49,6 +50,7 @@ pub enum Step {
     Direct,
     Hermes,
     LibreChat,
+    Harness,
 }
 
 pub struct OnboardingView {
@@ -60,6 +62,7 @@ pub struct OnboardingView {
     pub server: Entity<ServerForm>,
     direct: Option<Entity<DirectView>>,
     hermes: Option<Entity<HermesView>>,
+    harness: Option<Entity<HarnessView>>,
     pub librechat: Entity<LibreChatSignInView>,
     busy: bool,
     /// Why Apple On-Device could not be chosen last (shown as a warning
@@ -117,6 +120,7 @@ impl OnboardingView {
             server,
             direct: None,
             hermes: None,
+            harness: None,
             librechat,
             busy: false,
             apple_error: None,
@@ -214,6 +218,8 @@ impl OnboardingView {
         self.adding
             || self.server.read(cx).busy
             || (self.step == Step::LibreChat && self.librechat.read(cx).busy)
+            || (self.step == Step::Harness
+                && self.harness.as_ref().is_some_and(|h| h.read(cx).busy))
     }
 
     /// "Add account": the server form, with Cancel.
@@ -248,6 +254,21 @@ impl OnboardingView {
                     form
                 }));
             }
+            Step::Harness => {
+                if self.harness.is_none() {
+                    let stores = self.stores.clone();
+                    let view = cx.new(|cx| HarnessView::new(stores, true, window, cx));
+                    let sub = cx.subscribe_in(
+                        &view,
+                        window,
+                        |this: &mut Self, _, e: &HarnessEvent, window, cx| match e {
+                            HarnessEvent::Back => this.go(Step::Choose, window, cx),
+                        },
+                    );
+                    self._subscriptions.push(sub);
+                    self.harness = Some(view);
+                }
+            }
             Step::LibreChat => {
                 self.librechat.update(cx, |l, cx| {
                     if !l.busy {
@@ -272,6 +293,7 @@ impl OnboardingView {
             Backend::Direct => Step::Direct,
             Backend::Hermes => Step::Hermes,
             Backend::LibreChat => Step::LibreChat,
+            Backend::Harness => Step::Harness,
         };
         // Remembered, so a working Direct connection skips server setup.
         let preferred = step == Step::Direct;
@@ -463,6 +485,15 @@ impl Render for OnboardingView {
                     l10n.desktop_hermes_agent(),
                     l10n.desktop_hermes_subtitle(),
                     hermes.into_any_element(),
+                    cx,
+                ),
+                None => div().into_any_element(),
+            },
+            Step::Harness => match self.harness.clone() {
+                Some(harness) => self.panel(
+                    l10n.desktop_local_harness(),
+                    l10n.desktop_local_harness_subtitle(),
+                    harness.into_any_element(),
                     cx,
                 ),
                 None => div().into_any_element(),

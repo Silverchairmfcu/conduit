@@ -630,6 +630,8 @@ jobs:
       # must run and find a licence for everything the app ships.
       - name: Third-party notices (generate, check the licence set)
         run: desktop/packaging/notices/notices.sh --check
+      - name: Build the local harness shim
+        run: desktop/packaging/harness/build.sh
       - name: Build, sign ad hoc, make the DMG and verify
         shell: bash
         run: |

@@ -287,6 +287,12 @@ def layout_problems(root, os_name):
         problems.append("no conduitd/model_logos/catalog.json (the model logo catalog)")
     if windows and not (root / "conduit.ico").is_file():
         problems.append("no conduit.ico (the Start menu and link icon)")
+    # The local harness the app runs itself (crates/app/src/harness_child.rs).
+    shim = root / "harness" / f"harness-shim{exe}"
+    if not shim.is_file():
+        problems.append("no harness/harness-shim (the local harness the app runs)")
+    elif not windows and not os.access(shim, os.X_OK):
+        problems.append(f"{shim.relative_to(root).as_posix()} is not executable")
     # The app loads it from its own folder (crates/app/src/updates/winsparkle.rs).
     if windows and not (root / "WinSparkle.dll").is_file():
         problems.append("no WinSparkle.dll beside the app (the updater)")

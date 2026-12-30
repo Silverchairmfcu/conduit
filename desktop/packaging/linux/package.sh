@@ -241,6 +241,11 @@ cp "$binary" "$app_dir/conduit-desktop"
 cp -R "$daemon_bundle/." "$app_dir/conduitd/"
 # The models.dev logo catalog: conduitd looks for it beside its bin/.
 cp "$REPO_ROOT/assets/model_logos/catalog.json" "$app_dir/conduitd/model_logos/"
+# The local harness the app runs itself (crates/app/src/harness_child.rs).
+harness_shim="${CONDUIT_HARNESS_SHIM:-$here/../harness/dist/harness-shim}"
+[ -f "$harness_shim" ] || die "no harness shim at $harness_shim (run desktop/packaging/harness/build.sh)"
+mkdir -p "$app_dir/harness"
+cp "$harness_shim" "$app_dir/harness/harness-shim"
 # The notices beside the app, where Settings › About finds them, and in the
 # doc folder (below), which a minimized system drops.
 if [ -n "$notices" ]; then

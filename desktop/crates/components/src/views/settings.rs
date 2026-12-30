@@ -1146,6 +1146,7 @@ pub fn backend_label(b: Backend, st: &Strings) -> SharedString {
         Backend::Direct => st.direct.clone(),
         Backend::Hermes => st.hermes.clone(),
         Backend::LibreChat => st.librechat.clone(),
+        Backend::Harness => st.harness.clone(),
     }
 }
 
@@ -1185,6 +1186,7 @@ fn backend_icon(b: Backend) -> IconName {
         Backend::Direct => IconName::Zap,
         Backend::Hermes => IconName::Bot,
         Backend::LibreChat => IconName::MessagesSquare,
+        Backend::Harness => IconName::Wrench,
     }
 }
 

@@ -8788,5 +8788,25 @@
   "desktopArtifactOpen": "Open",
   "@desktopArtifactOpen": {
     "description": "Artifacts: a row's menu item that opens its page here."
+  },
+  "desktopLocalHarness": "Local Harness",
+  "@desktopLocalHarness": {
+    "description": "The chooser's local harness row: the app runs the harness itself."
+  },
+  "desktopLocalHarnessSubtitle": "Chat with any model endpoint. Tools, approvals and skills are built in.",
+  "@desktopLocalHarnessSubtitle": {
+    "description": "Description of the local harness row."
+  },
+  "desktopLocalHarnessModel": "Model",
+  "@desktopLocalHarnessModel": {
+    "description": "Field label for the model name the local harness asks for."
+  },
+  "desktopLocalHarnessMissing": "Enter the model endpoint and a model.",
+  "@desktopLocalHarnessMissing": {
+    "description": "Shown when the local harness form is incomplete."
+  },
+  "desktopLocalHarnessStartFailed": "The built-in harness could not be started.",
+  "@desktopLocalHarnessStartFailed": {
+    "description": "Shown when the bundled harness shim does not start."
   }
 }

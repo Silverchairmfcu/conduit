@@ -265,6 +265,11 @@ $logos = Join-Path $stage 'conduitd\model_logos'
 New-Item -ItemType Directory -Force -Path $logos | Out-Null
 Copy-Item -LiteralPath (Join-Path $repo 'assets\model_logos\catalog.json') -Destination $logos
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'conduit.ico') -Destination $stage
+# The local harness the app runs itself (crates/app/src/harness_child.rs).
+$harnessShim = if ($env:CONDUIT_HARNESS_SHIM) { $env:CONDUIT_HARNESS_SHIM } else { Join-Path $PSScriptRoot '..\harness\dist\harness-shim.exe' }
+if (-not (Test-Path -LiteralPath $harnessShim)) { throw "no harness shim at $harnessShim (run desktop\packaging\harness\build.ps1)" }
+New-Item -ItemType Directory -Force -Path (Join-Path $stage 'harness') | Out-Null
+Copy-Item -LiteralPath $harnessShim -Destination (Join-Path $stage 'harness')
 Copy-Item -LiteralPath $Notices -Destination (Join-Path $stage 'THIRD_PARTY_NOTICES.md')
 & python $winlinux layout $stage --os windows
 

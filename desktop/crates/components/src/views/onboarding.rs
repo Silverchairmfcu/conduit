@@ -87,11 +87,12 @@ pub fn title_block(title: &str, subtitle: &str, mark: bool, cx: &App) -> Div {
 }
 
 /// The order the chooser lists the backends in.
-pub const BACKENDS: [Backend; 4] = [
+pub const BACKENDS: [Backend; 5] = [
     Backend::OpenWebUi,
     Backend::Direct,
     Backend::Hermes,
     Backend::LibreChat,
+    Backend::Harness,
 ];
 
 /// The chooser's Apple Intelligence section: one row, Apple On-Device,
@@ -186,8 +187,18 @@ impl RenderOnce for BackendChooser {
             .keyboard_control(Ring::Inset(10.), window, cx)
             .into_any_element()
         };
-        // The phone's order: Open WebUI, LibreChat (Beta), Hermes Agent.
+        // The phone's order: Open WebUI, LibreChat (Beta), Hermes Agent; with
+        // the app's own local harness first (it is what this build ships).
         let self_hosted = vec![
+            row(
+                4,
+                IconName::Wrench,
+                st.harness.clone(),
+                None,
+                st.harness_detail.clone(),
+                window,
+                cx,
+            ),
             row(
                 0,
                 IconName::Server,

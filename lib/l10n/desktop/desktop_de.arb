@@ -2763,5 +2763,10 @@
   "desktopArtifactDeleteMessage": "Es wird für alle gelöscht, mit denen es geteilt ist, samt allem, was darin gespeichert ist. Das lässt sich nicht rückgängig machen.",
   "desktopArtifactNotDeleted": "Das Artefakt wurde nicht gelöscht.",
   "desktopArtifactDeleteOffline": "Dein Server ist nicht erreichbar, daher wurde das Artefakt vielleicht nicht gelöscht.",
-  "desktopArtifactOpen": "Öffnen"
+  "desktopArtifactOpen": "Öffnen",
+  "desktopLocalHarness": "Lokaler Harness",
+  "desktopLocalHarnessSubtitle": "Mit jedem Modell-Endpoint chatten. Tools, Freigaben und Skills sind eingebaut.",
+  "desktopLocalHarnessModel": "Modell",
+  "desktopLocalHarnessMissing": "Endpoint und Modell angeben.",
+  "desktopLocalHarnessStartFailed": "Der eingebaute Harness konnte nicht gestartet werden."
 }

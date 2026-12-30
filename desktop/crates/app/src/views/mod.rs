@@ -26,6 +26,7 @@ mod esc_key;
 pub mod folder_settings;
 pub mod forms;
 pub mod held_file;
+pub mod harness_setup;
 pub mod hermes;
 pub mod hermes_cards;
 pub mod hermes_checkpoints_sheet;

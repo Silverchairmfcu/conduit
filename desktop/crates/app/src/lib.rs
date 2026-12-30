@@ -44,6 +44,7 @@ pub mod diagram_fixture;
 pub mod e2e;
 #[cfg(all(target_os = "macos", feature = "harness"))]
 pub mod fixture;
+pub mod harness_child;
 pub mod intents;
 pub mod keymap;
 pub mod l10n;

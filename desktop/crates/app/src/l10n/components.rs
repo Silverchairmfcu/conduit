@@ -96,6 +96,8 @@ pub fn component_strings(l: &L10n) -> Strings {
         direct_detail: s(l.backend_chooser_direct_subtitle_here()),
         hermes: s(l.desktop_hermes_agent()),
         hermes_detail: s(l.desktop_hermes_subtitle()),
+        harness: s(l.desktop_local_harness()),
+        harness_detail: s(l.desktop_local_harness_subtitle()),
         librechat: s(l.libre_chat_title()),
         librechat_detail: s(l.libre_chat_chooser_subtitle()),
         beta: s(l.libre_chat_beta_label()),

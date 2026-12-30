@@ -389,6 +389,13 @@ assemble() {
   mkdir -p "$app/Contents/Resources/conduitd/model_logos"
   cp "$DESKTOP_DIR/../assets/model_logos/catalog.json" "$app/Contents/Resources/conduitd/model_logos/"
 
+  # The local harness the app runs itself (crates/app/src/harness_child.rs):
+  # Contents/Resources/harness/harness-shim.
+  harness_shim="${CONDUIT_HARNESS_SHIM:-$PACKAGING_DIR/harness/dist/harness-shim}"
+  [ -f "$harness_shim" ] || need "no $harness_shim: build it with desktop/packaging/harness/build.sh"
+  mkdir -p "$app/Contents/Resources/harness"
+  cp "$harness_shim" "$app/Contents/Resources/harness/harness-shim"
+
   # The icon: an asset catalog for macOS 26+ and the .icns for 14 and 15
   # (both from icon.sh; Info.plist names them).
   local icon

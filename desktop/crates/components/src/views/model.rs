@@ -152,6 +152,7 @@ pub enum Backend {
     Direct,
     Hermes,
     LibreChat,
+    Harness,
 }
 
 impl Backend {
@@ -161,6 +162,7 @@ impl Backend {
             Self::Direct => "Direct connection",
             Self::Hermes => "Hermes",
             Self::LibreChat => "LibreChat",
+            Self::Harness => "Local harness",
         }
     }
 }

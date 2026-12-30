@@ -109,6 +109,8 @@ pub struct Strings {
     pub direct_detail: SharedString,
     pub hermes: SharedString,
     pub hermes_detail: SharedString,
+    pub harness: SharedString,
+    pub harness_detail: SharedString,
     pub librechat: SharedString,
     pub librechat_detail: SharedString,
     /// The mark beside a backend still new ("Beta").
@@ -245,6 +247,8 @@ impl Default for Strings {
             ),
             hermes: s("Hermes Agent"),
             hermes_detail: s("Connect a self-hosted Hermes agent."),
+            harness: s("Local Harness"),
+            harness_detail: s("Chat with any model endpoint: tools, approvals and skills are built in."),
             librechat: s("LibreChat"),
             librechat_detail: s(
                 "Sign in to your LibreChat server for synced chats, agents, and more.",

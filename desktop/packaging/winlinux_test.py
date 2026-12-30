@@ -93,6 +93,7 @@ class Tree:
         self.file("conduitd/bin/conduitd.exe", pe(["KERNEL32.dll"]))
         self.file("conduitd/lib/sqlite3.dll", pe(["KERNEL32.dll"]))
         self.file("conduitd/model_logos/catalog.json", b"{}")
+        self.file("harness/harness-shim.exe", pe(["KERNEL32.dll"]))
         self.file("THIRD_PARTY_NOTICES.md", b"# Third-party notices: Conduit Desktop for Windows\n")
         return self
 
@@ -101,6 +102,7 @@ class Tree:
         self.file("conduitd/bin/conduitd", b"\x7fELF daemon", 0o755)
         self.file("conduitd/lib/libsqlite3.so", b"\x7fELF sqlite", 0o644)
         self.file("conduitd/model_logos/catalog.json", b"{}")
+        self.file("harness/harness-shim", b"\x7fELF shim", 0o755)
         self.file("THIRD_PARTY_NOTICES.md", b"# Third-party notices: Conduit Desktop for Linux\n")
         return self
 

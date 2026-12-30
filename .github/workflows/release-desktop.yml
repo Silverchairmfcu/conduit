@@ -402,6 +402,9 @@ jobs:
 
       # SUPublicEDKey: the key the configuration check picked (a bridge
       # release's is the next key), or the dry run's throwaway one.
+      - name: Build the local harness shim
+        run: desktop/packaging/harness/build.sh
+
       - name: Build Conduit.app (stripped; dSYMs kept)
         env:
           SPARKLE_PUBLIC_ED_KEY: ${{ env.APP_SPARKLE_PUBLIC_ED_KEY }}
@@ -727,6 +730,9 @@ jobs:
         with:
           name: desktop-notices
           path: notices
+      - name: Build the local harness shim
+        shell: pwsh
+        run: ./desktop/packaging/harness/build.ps1
       - name: Build the installer
         shell: pwsh
         env:
@@ -796,6 +802,8 @@ jobs:
         with:
           name: desktop-notices
           path: notices
+      - name: Build the local harness shim
+        run: desktop/packaging/harness/build.sh
       - name: Build the .deb and the .rpm
         env:
           UPDATE_KEY: ${{ needs.winlinux-config.outputs.linux-key }}
