@@ -1,6 +1,7 @@
 """Configuration: ~/.harness/config.json, overridden by environment.
 
-Environment variables: HARNESS_BASE_URL, HARNESS_API_KEY, HARNESS_MODEL.
+Environment variables: HARNESS_BASE_URL, HARNESS_API_KEY, HARNESS_MODEL;
+HARNESS_EMBED_MODEL / HARNESS_EMBED_BASE_URL for the optional rag embeddings.
 """
 from __future__ import annotations
 
@@ -29,6 +30,8 @@ class Config:
     max_turns: int = 40
     max_context_chars: int = 400_000
     max_output_chars: int = 30_000
+    rag_embed_model: str = ""
+    rag_embed_base_url: str = ""
 
     @classmethod
     def load(cls, model_override: str | None = None, base_override: str | None = None) -> "Config":
@@ -64,4 +67,6 @@ class Config:
             max_turns=int(data.get("max_turns", 40)),
             max_context_chars=int(data.get("max_context_chars", 400_000)),
             max_output_chars=int(data.get("max_output_chars", 30_000)),
+            rag_embed_model=str(os.environ.get("HARNESS_EMBED_MODEL") or data.get("rag_embed_model") or ""),
+            rag_embed_base_url=str(os.environ.get("HARNESS_EMBED_BASE_URL") or data.get("rag_embed_base_url") or ""),
         )

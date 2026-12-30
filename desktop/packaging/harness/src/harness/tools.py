@@ -15,6 +15,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+from . import rag as rag_mod
+
 MAX_OUTPUT_CHARS = 30000
 
 
@@ -59,6 +61,10 @@ class Tool:
             return f"{self.name}: {args.get('path', '')}"
         if self.name == "skill":
             return f"skill: {args.get('name', '')}"
+        if self.name == "rag_index":
+            return f"rag_index: {args.get('path', '.')}"
+        if self.name == "rag_search":
+            return f"rag_search: {str(args.get('query', ''))[:120]}"
         return self.name
 
 
@@ -297,6 +303,44 @@ def _skill(ctx: ToolContext, args: dict[str, Any]) -> str:
     return f"error: no skill '{name}'. Available skills: {names}"
 
 
+# ---------------------------------------------------------------- rag
+
+
+def _rag_index(ctx: ToolContext, args: dict[str, Any]) -> str:
+    path = str(args.get("path") or ".")
+    root = _resolve(ctx, path)
+    try:
+        info = rag_mod.index_path(root, force=bool(args.get("force")))
+    except Exception as e:  # noqa: BLE001 - the model gets the reason as text
+        return f"error: {e}"
+    mode = "bm25+embeddings" if info.get("embedded") else "bm25"
+    note = " (unchanged)" if info.get("reused") else ""
+    extra = f"; embeddings failed: {info['embed_error']}" if info.get("embed_error") else ""
+    return f"index '{info['name']}' ready{note}: {info['files']} files, {info['chunks']} chunks, {mode}{extra}"
+
+
+def _rag_search(ctx: ToolContext, args: dict[str, Any]) -> str:
+    query = str(args.get("query") or "").strip()
+    if not query:
+        return "error: 'query' is required"
+    k = min(max(int(args.get("k") or 6), 1), 20)
+    root = _resolve(ctx, str(args.get("path") or "."))
+    try:
+        hits = rag_mod.search(root, query, k=k)
+    except Exception as e:  # noqa: BLE001
+        return f"error: {e}"
+    if not hits:
+        return "no matches"
+    lines: list[str] = []
+    for n, h in enumerate(hits, 1):
+        lines.append(f"{n}. {h['file']}:{h['line']} (score {h['score']})")
+        snippet = h["text"].strip()
+        if len(snippet) > 500:
+            snippet = snippet[:500] + " ..."
+        lines.append("   " + snippet.replace("\n", "\n   "))
+    return _clip("\n".join(lines))
+
+
 # ---------------------------------------------------------------- registry
 
 TOOLS: list[Tool] = [
@@ -421,6 +465,37 @@ TOOLS: list[Tool] = [
             "required": ["name"],
         },
         _skill,
+    ),
+    Tool(
+        "rag_index",
+        "Build or refresh a search index over a folder or file (uses the "
+        "working directory when path is omitted). Only read access; the index "
+        "is stored in the harness home. First rag_search builds it too.",
+        {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string", "description": "Folder or file to index (default: .)"},
+                "force": {"type": "boolean", "description": "Rebuild even when files look unchanged"},
+            },
+        },
+        _rag_index,
+    ),
+    Tool(
+        "rag_search",
+        "Search the files of a folder by meaning and keywords (BM25, plus "
+        "embeddings when configured) and get the best chunks with file:line. "
+        "Use it for questions spanning many files instead of many greps; "
+        "builds the index on first use.",
+        {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "What you are looking for"},
+                "path": {"type": "string", "description": "Folder or file indexed (default: .)"},
+                "k": {"type": "integer", "description": "Number of chunks (default 6, max 20)"},
+            },
+            "required": ["query"],
+        },
+        _rag_search,
     ),
 ]
 

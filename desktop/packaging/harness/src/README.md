@@ -7,7 +7,7 @@ Linux; no dependencies to install.
 ## What it does
 
 - Agent loop: model -> tool calls -> tool results -> model, until it answers.
-- Tools: `bash`, `read`, `write`, `edit`, `glob`, `grep`, `ls`, `todo_write`, `skill`.
+- Tools: `bash`, `read`, `write`, `edit`, `glob`, `grep`, `ls`, `todo_write`, `skill`, `rag_index`, `rag_search`.
 - Approvals: `bash`, `write` and `edit` ask first (`y` / `n` / `a`lways per tool);
   `--yolo` or `/yolo` skips asking. Without a terminal on stdin, an approval is denied
   unless `--yolo`.
@@ -51,6 +51,22 @@ Agent -> API Server**, Server Address `http://127.0.0.1:8790`, API Key = dieser 
 
 Getestet mit Conduit Desktop unter Linux: Prompt -> `write` (Approval in der App) ->
 `bash cat` (Approval) -> Antwort im Chat; Session erscheint in der Sidebar.
+
+## Search over a folder (RAG)
+
+- `rag_search` ranks chunks of the folder's text files (BM25, words and the
+  parts of snake_case/camelCase names) and returns the best ones with
+  `file:line`. `rag_index` builds or refreshes it; the first `rag_search` does
+  too. The index lives in `$HARNESS_HOME/rag/<name>.json.gz` (gzip JSON); the
+  folder itself is only read.
+- Embeddings are optional: set `rag_embed_model` in `~/.harness/config.json`
+  (or `HARNESS_EMBED_MODEL`) and optionally `rag_embed_base_url`
+  / `HARNESS_EMBED_BASE_URL` (default: the chat endpoint and key). Then chunk
+  vectors are stored too and queries blend BM25 and cosine ranking (RRF). When
+  the embedding endpoint fails, the index stays BM25 and says why.
+- Skipped: `.git`, `node_modules`, `target`, `venv`, binaries, files over
+  400 KB; at most 4000 files. `/rag <query>` in the REPL searches the working
+  directory.
 
 ## Install / run
 
