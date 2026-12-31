@@ -248,7 +248,9 @@ impl Default for Strings {
             hermes: s("Hermes Agent"),
             hermes_detail: s("Connect a self-hosted Hermes agent."),
             harness: s("Local Harness"),
-            harness_detail: s("Chat with any model endpoint: tools, approvals and skills are built in."),
+            harness_detail: s(
+                "Chat with any model endpoint: tools, approvals and skills are built in.",
+            ),
             librechat: s("LibreChat"),
             librechat_detail: s(
                 "Sign in to your LibreChat server for synced chats, agents, and more.",

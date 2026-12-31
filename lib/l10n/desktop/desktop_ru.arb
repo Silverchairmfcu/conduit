@@ -2763,5 +2763,10 @@
   "desktopArtifactDeleteMessage": "Он будет удалён у всех, с кем им поделились, вместе со всем, что в нём сохранено. Это действие нельзя отменить.",
   "desktopArtifactNotDeleted": "Артефакт не удалён.",
   "desktopArtifactDeleteOffline": "Ваш сервер недоступен, поэтому артефакт, возможно, не удалён.",
-  "desktopArtifactOpen": "Открыть"
+  "desktopArtifactOpen": "Открыть",
+  "desktopLocalHarness": "Локальный harness",
+  "desktopLocalHarnessSubtitle": "Общайтесь с любой конечной точкой модели. Инструменты, подтверждения и навыки встроены.",
+  "desktopLocalHarnessModel": "Модель",
+  "desktopLocalHarnessMissing": "Укажите конечную точку модели и модель.",
+  "desktopLocalHarnessStartFailed": "Не удалось запустить встроенный harness."
 }

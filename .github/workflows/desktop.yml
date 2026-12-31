@@ -855,6 +855,8 @@ jobs:
                 { echo "::error::the refused build moved or staged something"; exit 1; }
       # Its update notice reads the rehearsal's feed on 127.0.0.1 (the install
       # smoke serves it), checked with the update-feeds job's throwaway key.
+      - name: Build the local harness shim
+        run: desktop/packaging/harness/build.sh
       - name: Build the .deb and the .rpm
         env:
           UPDATE_KEY: ${{ needs.update-feeds.outputs.linux-key }}
@@ -1018,6 +1020,9 @@ jobs:
             throw 'the refused build moved or staged something'
           }
           exit 0
+      - name: Build the local harness shim
+        shell: pwsh
+        run: ./desktop/packaging/harness/build.ps1
       - name: Build the installer
         shell: pwsh
         env:

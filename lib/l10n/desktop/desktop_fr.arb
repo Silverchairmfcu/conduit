@@ -2763,5 +2763,10 @@
   "desktopArtifactDeleteMessage": "Il est supprimé pour toutes les personnes avec qui il est partagé, avec tout ce qui y est enregistré. Cette action est irréversible.",
   "desktopArtifactNotDeleted": "L’artefact n’a pas été supprimé.",
   "desktopArtifactDeleteOffline": "Votre serveur est injoignable : l’artefact n’a peut-être pas été supprimé.",
-  "desktopArtifactOpen": "Ouvrir"
+  "desktopArtifactOpen": "Ouvrir",
+  "desktopLocalHarness": "Harness local",
+  "desktopLocalHarnessSubtitle": "Discutez avec n’importe quel point d’accès de modèle. Outils, approbations et compétences intégrés.",
+  "desktopLocalHarnessModel": "Modèle",
+  "desktopLocalHarnessMissing": "Saisissez le point d’accès du modèle et un modèle.",
+  "desktopLocalHarnessStartFailed": "Impossible de démarrer le harness intégré."
 }

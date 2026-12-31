@@ -2763,5 +2763,10 @@
   "desktopArtifactDeleteMessage": "Viene eliminato per tutte le persone con cui è condiviso, insieme a tutto ciò che vi è salvato. L'operazione non può essere annullata.",
   "desktopArtifactNotDeleted": "L'artefatto non è stato eliminato.",
   "desktopArtifactDeleteOffline": "Il tuo server non è raggiungibile, quindi l'artefatto potrebbe non essere stato eliminato.",
-  "desktopArtifactOpen": "Apri"
+  "desktopArtifactOpen": "Apri",
+  "desktopLocalHarness": "Harness locale",
+  "desktopLocalHarnessSubtitle": "Chatta con qualsiasi endpoint del modello. Strumenti, approvazioni e competenze inclusi.",
+  "desktopLocalHarnessModel": "Modello",
+  "desktopLocalHarnessMissing": "Inserisci l’endpoint del modello e un modello.",
+  "desktopLocalHarnessStartFailed": "Impossibile avviare l’harness integrato."
 }

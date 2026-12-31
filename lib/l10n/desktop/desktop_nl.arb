@@ -2763,5 +2763,10 @@
   "desktopArtifactDeleteMessage": "Het wordt verwijderd voor iedereen met wie het is gedeeld, samen met alles wat erin is opgeslagen. Dit kan niet ongedaan worden gemaakt.",
   "desktopArtifactNotDeleted": "Het artefact is niet verwijderd.",
   "desktopArtifactDeleteOffline": "Je server is niet bereikbaar, dus het artefact is misschien niet verwijderd.",
-  "desktopArtifactOpen": "Openen"
+  "desktopArtifactOpen": "Openen",
+  "desktopLocalHarness": "Lokale harness",
+  "desktopLocalHarnessSubtitle": "Chat met elk model-eindpunt. Tools, goedkeuringen en vaardigheden zijn ingebouwd.",
+  "desktopLocalHarnessModel": "Model",
+  "desktopLocalHarnessMissing": "Voer het model-eindpunt en een model in.",
+  "desktopLocalHarnessStartFailed": "De ingebouwde harness kon niet worden gestart."
 }

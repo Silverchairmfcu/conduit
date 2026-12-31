@@ -2763,5 +2763,10 @@
   "desktopArtifactDeleteMessage": "它會從所有分享對象那裡一併刪除，其中儲存的所有內容也會刪除。此動作無法復原。",
   "desktopArtifactNotDeleted": "成品未被刪除。",
   "desktopArtifactDeleteOffline": "無法連線至你的伺服器，成品可能未被刪除。",
-  "desktopArtifactOpen": "開啟"
+  "desktopArtifactOpen": "開啟",
+  "desktopLocalHarness": "本機 Harness",
+  "desktopLocalHarnessSubtitle": "與任何模型端點對話。工具、核准與技能已內建。",
+  "desktopLocalHarnessModel": "模型",
+  "desktopLocalHarnessMissing": "請輸入模型端點與模型。",
+  "desktopLocalHarnessStartFailed": "無法啟動內建 Harness。"
 }
