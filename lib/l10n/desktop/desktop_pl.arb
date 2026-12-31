@@ -2763,5 +2763,10 @@
   "desktopArtifactDeleteMessage": "Zostanie usunięty u wszystkich, którym jest udostępniony, razem ze wszystkim, co w nim zapisano. Tej czynności nie można cofnąć.",
   "desktopArtifactNotDeleted": "Artefakt nie został usunięty.",
   "desktopArtifactDeleteOffline": "Twój serwer jest nieosiągalny, więc artefakt mógł nie zostać usunięty.",
-  "desktopArtifactOpen": "Otwórz"
+  "desktopArtifactOpen": "Otwórz",
+  "desktopLocalHarness": "Lokalny harness",
+  "desktopLocalHarnessSubtitle": "Rozmawiaj z dowolnym punktem końcowym modelu. Narzędzia, zatwierdzenia i umiejętności są wbudowane.",
+  "desktopLocalHarnessModel": "Model",
+  "desktopLocalHarnessMissing": "Podaj punkt końcowy modelu i model.",
+  "desktopLocalHarnessStartFailed": "Nie udało się uruchomić wbudowanego harnessu."
 }

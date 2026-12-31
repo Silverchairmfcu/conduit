@@ -193,8 +193,15 @@ impl Render for HarnessView {
                 cx,
             )
             .into_any_element(),
-            field(l10n.desktop_api_key(), &self.api_key, None, None, window, cx)
-                .into_any_element(),
+            field(
+                l10n.desktop_api_key(),
+                &self.api_key,
+                None,
+                None,
+                window,
+                cx,
+            )
+            .into_any_element(),
             field(
                 l10n.desktop_local_harness_model(),
                 &self.model,

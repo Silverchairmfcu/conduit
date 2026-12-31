@@ -2763,5 +2763,10 @@
   "desktopArtifactDeleteMessage": "공유된 모든 사람에게서 삭제되며, 안에 저장된 내용도 모두 사라집니다. 이 작업은 취소할 수 없습니다.",
   "desktopArtifactNotDeleted": "아티팩트가 삭제되지 않았습니다.",
   "desktopArtifactDeleteOffline": "서버에 연결할 수 없어 아티팩트가 삭제되지 않았을 수 있습니다.",
-  "desktopArtifactOpen": "열기"
+  "desktopArtifactOpen": "열기",
+  "desktopLocalHarness": "로컬 하네스",
+  "desktopLocalHarnessSubtitle": "모든 모델 엔드포인트와 대화하세요. 도구, 승인, 스킬이 내장되어 있습니다.",
+  "desktopLocalHarnessModel": "모델",
+  "desktopLocalHarnessMissing": "모델 엔드포인트와 모델을 입력하세요.",
+  "desktopLocalHarnessStartFailed": "내장 하네스를 시작하지 못했습니다."
 }

@@ -75,11 +75,7 @@ pub fn shim_path() -> Option<PathBuf> {
     }
     if cfg!(debug_assertions) {
         let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-        candidates.push(
-            manifest
-                .join("../../packaging/harness/dist")
-                .join(BIN_NAME),
-        );
+        candidates.push(manifest.join("../../packaging/harness/dist").join(BIN_NAME));
     }
     candidates.into_iter().find(|p| p.is_file())
 }

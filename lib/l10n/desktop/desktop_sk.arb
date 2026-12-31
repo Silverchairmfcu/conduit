@@ -2763,5 +2763,10 @@
   "desktopArtifactDeleteMessage": "Odstráni sa všetkým, s ktorými je zdieľaný, aj so všetkým, čo je v ňom uložené. Túto akciu nemožno vrátiť späť.",
   "desktopArtifactNotDeleted": "Artefakt nebol odstránený.",
   "desktopArtifactDeleteOffline": "Váš server nie je dostupný, takže artefakt možno nebol odstránený.",
-  "desktopArtifactOpen": "Otvoriť"
+  "desktopArtifactOpen": "Otvoriť",
+  "desktopLocalHarness": "Miestny harness",
+  "desktopLocalHarnessSubtitle": "Chatujte s ľubovoľným koncovým bodom modelu. Nástroje, schválenia a zručnosti sú súčasťou.",
+  "desktopLocalHarnessModel": "Model",
+  "desktopLocalHarnessMissing": "Zadajte koncový bod modelu a model.",
+  "desktopLocalHarnessStartFailed": "Vstavaný harness sa nepodarilo spustiť."
 }
