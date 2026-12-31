@@ -1430,12 +1430,15 @@ impl ChatPane {
     /// (its `connection.id`, the core's active server config), not the
     /// `server_id` it shares with other accounts on the same server, which
     /// the daemon refuses as "not the active server".
+    /// The account whose server a message's files are read from: the active
+    /// Open WebUI account's, or the LibreChat account in use while LibreChat
+    /// owns the chats (`/files/{account}/lc:{file_id}`).
     fn server_id(&self, cx: &App) -> Option<String> {
-        self.stores
-            .accounts
-            .read(cx)
-            .active()
-            .map(|a| a.connection.id.clone())
+        let accounts = self.stores.accounts.read(cx);
+        if accounts.libre_chat_in_charge() {
+            return accounts.in_charge_id();
+        }
+        accounts.active().map(|a| a.connection.id.clone())
     }
 
     /// Only where the new chat shown goes can have changed: it stays as it is,

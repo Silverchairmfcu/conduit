@@ -777,6 +777,10 @@ ChatFileDto _terminalFileDto(
   ),
 );
 
+/// Begins the id of a LibreChat file in [ChatFileDto.id]: the daemon loads
+/// it from the LibreChat server of the account in use, not Open WebUI.
+const String kLibreChatFilePrefix = 'lc:';
+
 /// One file of [chatFileDtos], or null when there is nothing to load it by.
 /// A file sent to a Hermes agent, or a Direct model's document kept on the
 /// device, is held by no server (its `url` is the device's own id), and one
@@ -788,6 +792,20 @@ ChatFileDto? chatFileDto(Map<String, dynamic> file) {
     return item == null
         ? null
         : ChatFileDto(name: item.name, libraryKind: item.kind.name);
+  }
+  final libreChatId = file['libreChatFileId']?.toString() ?? '';
+  if (libreChatId.isNotEmpty) {
+    // Loaded through the LibreChat session of the account in use
+    // (`FilesService.download`), as an Open WebUI file is through its own.
+    final name = (file['name'] ?? file['filename'])?.toString() ?? '';
+    final contentType = file['content_type']?.toString();
+    return ChatFileDto(
+      id: '$kLibreChatFilePrefix$libreChatId',
+      name: name.isEmpty ? 'file' : name,
+      image:
+          file['type'] == 'image' || (contentType?.startsWith('image/') ?? false),
+      contentType: contentType,
+    );
   }
   if (file.containsKey('libreChatFileId') || isFileOnNoServer(file)) {
     final name = (file['name'] ?? file['filename'])?.toString() ?? '';

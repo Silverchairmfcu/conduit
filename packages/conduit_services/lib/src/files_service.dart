@@ -5,6 +5,8 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:conduit_core/auth/auth_state_manager.dart';
+import 'package:conduit_core/features/librechat/providers/librechat_providers.dart'
+    show activeLibreChatAccountProvider, libreChatApiServiceProvider;
 import 'package:conduit_core/features/chat/providers/attached_files_provider.dart';
 import 'package:conduit_core/features/chat/services/linked_file.dart';
 import 'package:conduit_core/features/chat/services/openwebui_session_request.dart'
@@ -27,6 +29,7 @@ import 'package:dio/dio.dart' show DioException;
 import 'package:riverpod/riverpod.dart';
 
 import 'account_scope.dart';
+import 'message_blocks.dart' show kLibreChatFilePrefix;
 import 'server_said_args.dart';
 import 'settled.dart';
 
@@ -310,6 +313,12 @@ final class FilesService {
     String serverId,
     String fileId,
   ) async {
+    if (fileId.startsWith(kLibreChatFilePrefix)) {
+      return _libreChatDownload(
+        serverId,
+        fileId.substring(kLibreChatFilePrefix.length),
+      );
+    }
     // The id is put into the server's path, with the account's credential,
     // so it must be one plain segment: no `..`, query, fragment or slash,
     // and no `%`, which the server would decode into one of them.
@@ -357,6 +366,49 @@ final class FilesService {
     }
     final bytes = base64Decode(content);
     return (bytes: bytes, contentType: _typeOf(bytes));
+  }
+
+  /// A LibreChat file of the account in use ([serverId] is its id), by its
+  /// `file_id`: an upload, or one the reply made (code interpreter output,
+  /// a generated document). Through that account's session, so the window
+  /// never holds it; refused for any account but the one in use.
+  Future<({Uint8List bytes, String contentType})> _libreChatDownload(
+    String serverId,
+    String fileId,
+  ) async {
+    if (fileId.isEmpty || fileId.contains(RegExp(r'[/\\?#%]'))) {
+      throw const RpcError(
+        code: ConduitErrorCodes.invalidParams,
+        debugMessage: 'not a file id',
+      );
+    }
+    final account = _container.read(activeLibreChatAccountProvider);
+    if (account == null || account.id != serverId) {
+      throw const RpcError(
+        code: ConduitErrorCodes.notFound,
+        debugMessage: 'not the LibreChat account in use',
+      );
+    }
+    final api = _container.read(libreChatApiServiceProvider);
+    if (api == null) {
+      throw const RpcError(
+        code: ConduitErrorCodes.unauthenticated,
+        debugMessage: 'sign in to LibreChat before loading files',
+      );
+    }
+    final file = await api.downloadFile(
+      account.userId,
+      fileId,
+      maxBytes: maxFileBytes,
+    );
+    // The account can change while the bytes come: they are dropped then.
+    if (_container.read(activeLibreChatAccountProvider)?.id != serverId) {
+      throw const RpcError(
+        code: ConduitErrorCodes.notFound,
+        debugMessage: 'not the LibreChat account in use',
+      );
+    }
+    return file;
   }
 
   /// A model's profile image, for `GET /files/{server}/models/{model}`:

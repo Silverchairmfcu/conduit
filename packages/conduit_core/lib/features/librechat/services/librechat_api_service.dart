@@ -262,6 +262,47 @@ final class LibreChatApiService {
     }
   }
 
+  /// A file of this account's (an upload, or one a tool such as the code
+  /// interpreter made), by [fileId]: its bytes and media type, from
+  /// `/api/files/download/:userId/:file_id`. The server checks the account
+  /// may read it. Refused past [maxBytes].
+  Future<({Uint8List bytes, String contentType})> downloadFile(
+    String userId,
+    String fileId, {
+    int? maxBytes,
+    CancelToken? cancelToken,
+  }) async {
+    final Response<List<int>> response;
+    try {
+      response = await _dio.get<List<int>>(
+        '/api/files/download/${Uri.encodeComponent(userId)}/'
+        '${Uri.encodeComponent(fileId)}',
+        cancelToken: cancelToken,
+        options: Options(responseType: ResponseType.bytes),
+      );
+    } on DioException catch (error) {
+      throw libreChatErrorOf(error, fallback: 'The file could not be read.');
+    }
+    final data = response.data ?? const <int>[];
+    if (maxBytes != null && data.length > maxBytes) {
+      throw LibreChatApiException(
+        message: 'The file is larger than ${maxBytes ~/ (1024 * 1024)} MB.',
+        statusCode: 413,
+      );
+    }
+    final type = response.headers
+        .value(Headers.contentTypeHeader)
+        ?.split(';')
+        .first
+        .trim();
+    return (
+      bytes: Uint8List.fromList(data),
+      contentType: type == null || type.isEmpty
+          ? 'application/octet-stream'
+          : type,
+    );
+  }
+
   /// Deletes files this account uploaded, from their upload [records]
   /// (`file_id`, `filepath`), as LibreChat's own client does when a file
   /// leaves the composer unsent. The server deletes only its owner's files.

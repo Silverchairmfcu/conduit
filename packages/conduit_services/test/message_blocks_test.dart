@@ -1169,12 +1169,11 @@ void main() {
       expect(described?.name, 'report.pdf');
     });
 
-    // A file sent to Hermes went to the agent, one sent to LibreChat to a
-    // server the window does not load from, and a Direct model's document
+    // A file sent to Hermes went to the agent and a Direct model's document
     // stayed on the device: the window draws each as a chip with its name,
-    // never a file to fetch, nor drops it.
-    test('a file sent to Hermes, LibreChat or a Direct model is a chip with '
-        'its name', () {
+    // never a file to fetch, nor drops it. A LibreChat file is loaded
+    // through the LibreChat account's session (`lc:` id).
+    test('a Hermes or Direct file is a chip; a LibreChat file is loadable', () {
       expect(
         chatFileDtos(<Map<String, dynamic>>[
           <String, dynamic>{
@@ -1244,8 +1243,18 @@ void main() {
           ChatFileDto(name: 'tides.txt', contentType: 'text/plain'),
           ChatFileDto(name: 'upload_ab12.png', contentType: 'image/png'),
           ChatFileDto(name: 'ferry.pdf'),
-          ChatFileDto(name: 'harbour-notes.txt', contentType: 'text/plain'),
-          ChatFileDto(name: 'heron.png', contentType: 'image/png'),
+          // A LibreChat file is loaded through the account's session.
+          ChatFileDto(
+            id: 'lc:lc-file-1',
+            name: 'harbour-notes.txt',
+            contentType: 'text/plain',
+          ),
+          ChatFileDto(
+            id: 'lc:lc-file-2',
+            name: 'heron.png',
+            image: true,
+            contentType: 'image/png',
+          ),
           ChatFileDto(name: 'tide-table.csv', contentType: 'text/csv'),
           ChatFileDto(name: 'ferry-times.pdf', contentType: 'application/pdf'),
           ChatFileDto(name: 'heron-notes.txt'),
